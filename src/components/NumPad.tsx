@@ -1,5 +1,6 @@
 import { Eraser, Pencil } from 'lucide-react';
 import { type Dispatch, type SetStateAction, useRef } from 'react';
+import { useTranslation } from 'react-i18next';
 
 const LONG_PRESS_MS = 500;
 
@@ -35,6 +36,7 @@ function NumPad({
   onLongPressDigit,
   onClearLongPress,
 }: Props) {
+  const { t } = useTranslation();
   const pressTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const suppressClick = useRef(false);
 
@@ -105,7 +107,7 @@ function NumPad({
       })}
       <button
         className="bg-surface border-border max-md:tall:col-3 max-md:tall:row-4 narrow:col-3 narrow:row-4 flex h-12 items-center justify-center rounded-md border outline-none md:col-3 md:row-4"
-        title="Erase"
+        title={t('erase')}
         onClick={() => {
           handleClick(onErase);
         }}>
@@ -117,7 +119,7 @@ function NumPad({
             'border-border flex h-12 w-full items-center justify-center rounded-md border p-1 outline-none' +
             (isPencilCenterMode ? ' bg-accent text-white' : ' bg-surface')
           }
-          title="Center"
+          title={t('center')}
           onClick={() => {
             handleClick(() => {
               setIsPencilCenterMode((prev) => !prev);
@@ -131,7 +133,7 @@ function NumPad({
             'border-border flex h-12 w-full items-end justify-end rounded-md border p-1 outline-none' +
             (isPencilCornerMode ? ' bg-accent text-white' : ' bg-surface')
           }
-          title="Corner"
+          title={t('corner')}
           onClick={() => {
             handleClick(() => {
               setIsPencilCornerMode((prev) => !prev);

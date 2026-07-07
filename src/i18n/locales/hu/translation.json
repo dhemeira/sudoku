@@ -1,5 +1,14 @@
 {
   "title": "Sudoku",
   "errorTitle": "Valami hiba történt.",
-  "errorRetry": "Próbáld újra"
+  "errorRetry": "Próbáld újra",
+  "newGame": "Új játék",
+  "reset": "Újraindítás",
+  "center": "Középső jelölés",
+  "corner": "Sarok jelölés",
+  "erase": "Törlés",
+  "numbers": "SZÁMOK",
+  "arrows": "NYILAK",
+  "navigation": "Navigáció",
+  "placeDigit": "Számjegy elhelyezése"
 }

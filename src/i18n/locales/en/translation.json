@@ -1,5 +1,14 @@
 {
   "title": "Sudoku",
   "errorTitle": "Something went wrong.",
-  "errorRetry": "Try again"
+  "errorRetry": "Try again",
+  "newGame": "New Game",
+  "reset": "Reset",
+  "center": "Center mark",
+  "corner": "Corner mark",
+  "erase": "Erase",
+  "numbers": "NUMBERS",
+  "arrows": "ARROWS",
+  "navigation": "Navigation",
+  "placeDigit": "Place digit"
 }
