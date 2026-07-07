@@ -82,7 +82,11 @@ export function useKeyboard({
       if (delta !== undefined) {
         e.preventDefault();
         const next = selectedIndex + delta;
-        if (next >= 0 && next < 81) setSelectedIndex(next);
+        if (next >= 0 && next < 81)
+          if (selectedIndex % 9 !== 8 || delta !== 1)
+            if (selectedIndex % 9 !== 0 || delta !== -1)
+              // prevent wrapping
+              setSelectedIndex(next);
       }
     }
 
