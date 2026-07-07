@@ -7,8 +7,10 @@ import { Cell } from '~/sudoku/cell';
 import { useState } from 'react';
 import { useKeyboard } from '~/hooks/useKeyboard';
 import { useModifierKeys } from '~/hooks/useModifierKeys';
+import { useTranslation } from 'react-i18next';
 
 function Board() {
+  const { t } = useTranslation();
   const [grid, setGrid] = useState(() => GridType.empty());
 
   function mutateCell(index: number, fn: (cell: Cell) => void) {
@@ -113,17 +115,17 @@ function Board() {
       <div className="flex h-fit w-full flex-row items-start justify-end gap-1 self-start md:col-span-2">
         <button
           className="bg-surface border-border flex h-12 w-16 flex-col items-center justify-center gap-0.5 rounded-2xl border p-1 outline-none md:h-16 md:w-24"
-          title="New Game"
+          title={t('newGame')}
           onClick={handleNewGame}>
           <Plus />
-          <span className="hidden text-xs md:inline">New Game</span>
+          <span className="hidden text-xs md:inline">{t('newGame')}</span>
         </button>
         <button
           className="bg-surface border-border flex h-12 w-16 flex-col items-center justify-center gap-0.5 rounded-2xl border p-1 outline-none md:h-16 md:w-24"
-          title="Reset"
+          title={t('reset')}
           onClick={handleReset}>
           <RotateCcw />
-          <span className="hidden text-xs md:inline">Reset</span>
+          <span className="hidden text-xs md:inline">{t('reset')}</span>
         </button>
       </div>
       <Grid grid={grid} selectedIndex={selectedIndex} onCellClick={handleCellClick} />
