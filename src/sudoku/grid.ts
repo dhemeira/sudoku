@@ -56,14 +56,6 @@ export class Grid {
     );
   }
 
-  static random(): Grid {
-    const cells = Array.from({ length: 81 }, (_, index) => {
-      const value = Math.floor(Math.random() * 10);
-      return new Cell(this.getRow(index), this.getCol(index), value, value !== 0);
-    });
-    return new Grid(cells);
-  }
-
   row(r: number): Cell[] {
     return ROWS[r].map((i) => this.cells[i]);
   }
@@ -79,5 +71,11 @@ export class Grid {
 
   clone(): Grid {
     return new Grid(this.cells.map((c) => c.clone()));
+  }
+
+  restart(): Grid {
+    return new Grid(
+      this.cells.map((c) => new Cell(c.row, c.col, c.isGiven ? c.value : 0, c.isGiven))
+    );
   }
 }

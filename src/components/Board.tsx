@@ -9,7 +9,7 @@ import { useKeyboard } from '~/hooks/useKeyboard';
 import { useModifierKeys } from '~/hooks/useModifierKeys';
 
 function Board() {
-  const [grid, setGrid] = useState(() => GridType.random());
+  const [grid, setGrid] = useState(() => GridType.empty());
 
   function mutateCell(index: number, fn: (cell: Cell) => void) {
     const next = grid.clone();
@@ -91,18 +91,37 @@ function Board() {
     onCenterMark: centerMarkSelected,
   });
 
+  function handleNewGame() {
+    setGrid(GridType.empty());
+    resetState();
+  }
+
+  function handleReset() {
+    setGrid((prev) => prev.restart());
+    resetState();
+  }
+
+  function resetState() {
+    setSelectedIndex(null);
+    setIsPencilCornerMode(false);
+    setIsPencilCenterMode(false);
+    setLongPressDigit(null);
+  }
+
   return (
     <SectionCard className="text-text grid-auto-rows md:grid-rows-max grid w-full flex-1 auto-rows-min grid-cols-1 items-center gap-2 px-2 py-4 md:auto-rows-auto md:grid-cols-2 md:gap-4 md:p-4 lg:gap-x-8">
       <div className="flex h-fit w-full flex-row items-start justify-end gap-1 self-start md:col-span-2">
         <button
           className="bg-surface border-border flex h-12 w-16 flex-col items-center justify-center gap-0.5 rounded-2xl border p-1 outline-none md:h-16 md:w-24"
-          title="New Game">
+          title="New Game"
+          onClick={handleNewGame}>
           <Plus />
           <span className="hidden text-xs md:inline">New Game</span>
         </button>
         <button
           className="bg-surface border-border flex h-12 w-16 flex-col items-center justify-center gap-0.5 rounded-2xl border p-1 outline-none md:h-16 md:w-24"
-          title="Reset">
+          title="Reset"
+          onClick={handleReset}>
           <RotateCcw />
           <span className="hidden text-xs md:inline">Reset</span>
         </button>
