@@ -17,6 +17,8 @@ const BOXES: number[][] = Array.from({ length: 9 }, (_, b) => {
   return indices;
 });
 
+const UNITS: number[][] = [...ROWS, ...COLS, ...BOXES];
+
 const PEERS: Set<number>[] = Array.from({ length: 81 }, (_, i) => {
   const r = Math.floor(i / 9);
   const c = i % 9;
@@ -54,6 +56,36 @@ export class Grid {
         (_, index) => new Cell(this.getRow(index), this.getCol(index), 0, false)
       )
     );
+  }
+
+  static fromGivens(givens: { index: number; value: number }[]): Grid {
+    const givenByIndex = new Map(givens.map((g) => [g.index, g.value]));
+    return new Grid(
+      Array.from({ length: 81 }, (_, index) => {
+        const value = givenByIndex.get(index);
+        return new Cell(this.getRow(index), this.getCol(index), value ?? 0, value !== undefined);
+      })
+    );
+  }
+
+  static units(): readonly number[][] {
+    return UNITS;
+  }
+
+  static rows(): readonly number[][] {
+    return ROWS;
+  }
+
+  static cols(): readonly number[][] {
+    return COLS;
+  }
+
+  static boxes(): readonly number[][] {
+    return BOXES;
+  }
+
+  static peerIndices(i: number): number[] {
+    return [...PEERS[i]];
   }
 
   row(r: number): Cell[] {
