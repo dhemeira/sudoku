@@ -2,7 +2,8 @@ import SectionCard from '~/components/ui/SectionCard';
 import Controls from './Controls';
 import Grid from './Grid';
 import { Plus, RotateCcw } from 'lucide-react';
-import { Grid as GridType } from '~/sudoku/grid';
+import { generatePuzzle } from '~/sudoku/generator';
+import { Tier } from '~/sudoku/technique';
 import { Cell } from '~/sudoku/cell';
 import { useState } from 'react';
 import { useKeyboard } from '~/hooks/useKeyboard';
@@ -11,7 +12,7 @@ import { useTranslation } from 'react-i18next';
 
 function Board() {
   const { t } = useTranslation();
-  const [grid, setGrid] = useState(() => GridType.empty());
+  const [grid, setGrid] = useState(() => generatePuzzle(Tier.NakedSingle));
 
   function mutateCell(index: number, fn: (cell: Cell) => void) {
     const next = grid.clone();
@@ -94,7 +95,7 @@ function Board() {
   });
 
   function handleNewGame() {
-    setGrid(GridType.empty());
+    setGrid(generatePuzzle(Tier.NakedSingle));
     resetState();
   }
 
