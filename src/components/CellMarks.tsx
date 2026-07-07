@@ -27,7 +27,7 @@ export function CornerMarks({ marks, selectedValue }: MarksProps) {
   });
 
   return (
-    <div className="grid h-full w-full grid-cols-3 grid-rows-3 p-[0.10em] text-[0.5em]">
+    <div className="text-text-muted grid h-full w-full grid-cols-3 grid-rows-3 p-[0.10em] text-[0.5em] font-normal">
       {slots.map((digit, i) => (
         <span
           key={`slot-${String(i)}`}
@@ -54,7 +54,7 @@ export function CenterMarks({ marks, selectedValue }: MarksProps) {
   return (
     <div
       ref={ref}
-      className="mx-auto flex h-full w-full max-w-[72%] items-center justify-center overflow-hidden text-[0.5em] whitespace-nowrap">
+      className="text-text-muted mx-auto flex h-full w-full max-w-[72%] items-center justify-center overflow-hidden text-[0.5em] font-normal whitespace-nowrap">
       {[...marks]
         .sort((a, b) => a - b)
         .map((digit) => (

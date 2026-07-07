@@ -11,6 +11,14 @@ function Grid({ grid, selectedIndex, onCellClick }: Props) {
   const selectedCell = selectedIndex !== null ? grid.cells[selectedIndex] : null;
   const onlyOneMark =
     selectedCell !== null && selectedCell.cornerMarks.size + selectedCell.centerMarks.size === 1;
+  const selectedValue =
+    selectedCell === null
+      ? undefined
+      : selectedCell.value !== 0
+        ? selectedCell.value
+        : onlyOneMark
+          ? [...selectedCell.cornerMarks, ...selectedCell.centerMarks][0]
+          : undefined;
 
   return (
     <div className="bg-surface mx-auto grid aspect-square h-fit w-fit grid-cols-9 grid-rows-9 text-lg sm:text-xl md:mr-0 md:ml-auto lg:text-2xl">
@@ -24,7 +32,7 @@ function Grid({ grid, selectedIndex, onCellClick }: Props) {
             (grid.peers(selectedIndex).some((peer) => peer.uid === cell.uid) ||
               selectedIndex === index)
           }
-          selectedValue={selectedCell !== null ? selectedCell.value : undefined}
+          selectedValue={selectedValue}
           sameNumber={
             selectedCell !== null &&
             cell.value !== 0 &&
